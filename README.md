@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="b28ff1b5afb6.jpg" alt="VOLT Athletics Gym Website Banner" width="100%" style="border-radius: 10px; margin-bottom: 20px;">
+  <img src="Gemini_Generated_Immageb28ff1b5afb6.jpg" alt="VOLT Athletics Gym Website Banner" width="100%" style="border-radius: 10px; margin-bottom: 20px;">
 
   <h1>⚡ VOLT ATHLETICS</h1>
   <p><strong>A Premium, High-Energy Dark-Mode Gym & Fitness Website</strong></p>
