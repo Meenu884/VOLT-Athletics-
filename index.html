@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLT Athletics | Forge Your Peak Performance</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Barlow Condensed for athletic headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Barlow Condensed"', 'sans-serif'],
+                    },
+                    colors: {
+                        volt: {
+                            DEFAULT: '#ccff00',
+                            hover: '#b8e600',
+                            dim: 'rgba(204, 255, 0, 0.15)'
+                        },
+                        dark: {
+                            950: '#070709',
+                            900: '#0f1014',
+                            800: '#171920',
+                            700: '#22252f'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations & Visual Polish -->
+    <style>
+        body {
+            background-color: #070709;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Subtle scroll reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Neon glow effect for accent buttons and highlights */
+        .glow-volt {
+            box-shadow: 0 0 24px rgba(204, 255, 0, 0.25);
+        }
+        .glow-volt:hover {
+            box-shadow: 0 0 36px rgba(204, 255, 0, 0.45);
+        }
+
+        /* Glassmorphism navbar */
+        .glass-nav {
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22252f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00;
+        }
+
+        /* Hero background gradient mesh */
+        .hero-bg {
+            background-image: 
+                linear-gradient(to bottom, rgba(7, 7, 9, 0.55) 0%, rgba(7, 7, 9, 0.92) 85%, #070709 100%),
+                radial-gradient(circle at 75% 25%, rgba(204, 255, 0, 0.14) 0%, transparent 45%),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-volt selection:text-dark-950">
+
+    <!-- ==================== STICKY NAVIGATION ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-volt flex items-center justify-center text-dark-950 font-black text-xl transform -skew-x-12 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="font-display font-extrabold italic text-3xl tracking-wider text-white">
+                        VOLT<span class="text-volt">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">Home</a>
+                    <a href="#programs" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">Programs</a>
+                    <a href="#classes" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">Classes</a>
+                    <a href="#trainers" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">Trainers</a>
+                    <a href="#membership" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">Membership</a>
+                    <a href="#bmi" class="text-sm font-medium text-gray-300 hover:text-volt transition-colors">BMI Tool</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-volt text-dark-950 font-bold text-sm hover:bg-volt-hover transition-all glow-volt">
+                        Free Trial
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-volt hover:bg-dark-800 transition-colors">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-dark-700 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">Home</a>
+            <a href="#programs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">Programs</a>
+            <a href="#classes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">Classes</a>
+            <a href="#trainers" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">Trainers</a>
+            <a href="#membership" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">Membership</a>
+            <a href="#bmi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-dark-800 hover:text-volt">BMI Calculator</a>
+            <a href="#contact" class="mobile-link block text-center mt-4 px-5 py-3 rounded-xl bg-volt text-dark-950 font-bold hover:bg-volt-hover">
+                Start Free Trial
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-bg relative min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-volt-dim border border-volt/30 text-volt text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+                    Now Open 24/7 • Premium Performance Club
+                </div>
+                <h1 class="font-display font-extrabold italic text-6xl sm:text-7xl lg:text-8xl uppercase leading-[0.95] tracking-tight text-white mb-6">
+                    Unleash Your <br>
+                    <span class="text-volt">Raw Power.</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
+                    Engineered for athletes and everyday warriors. Experience cutting-edge strength equipment, high-voltage group classes, and world-class coaching designed to push you past every limit.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-volt text-dark-950 font-bold text-lg hover:bg-volt-hover transition-all glow-volt transform hover:-translate-y-0.5">
+                        Start Free Trial <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#classes" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-dark-800/80 border border-dark-700 text-white font-bold text-lg hover:border-volt/60 hover:text-volt transition-all backdrop-blur-sm">
+                        <i class="fa-regular fa-calendar"></i> View Schedule
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-3 gap-6 mt-16 pt-8 border-t border-white/10 max-w-xl">
+                    <div>
+                        <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">25K<span class="text-volt">+</span></p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Sq Ft Facility</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">45<span class="text-volt">+</span></p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Weekly Classes</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">18</p>
+                        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Elite Coaches</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRAINING PROGRAMS ==================== -->
+    <section id="programs" class="py-24 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Training Pillars</p>
+                <h2 class="font-display font-extrabold italic text-4xl sm:text-5xl uppercase text-white">
+                    Programs Built For <span class="text-volt">Results</span>
+                </h2>
+                <p class="text-gray-400 mt-4">Whether your goal is hypertrophy, metabolic conditioning, or longevity, our four core pillars cover every dimension of human performance.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Program 1 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl p-7 hover:border-volt/50 transition-all duration-300 group flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt text-2xl mb-6 group-hover:bg-volt group-hover:text-dark-950 transition-colors">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h3 class="font-display font-bold uppercase text-2xl text-white mb-3">Strength Training</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Calibrated power racks, Olympic lifting platforms, and progressive overload programming to build serious muscle and raw strength.
+                    </p>
+                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-volt group-hover:translate-x-1 transition-transform">
+                        Explore Program <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl p-7 hover:border-volt/50 transition-all duration-300 group flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt text-2xl mb-6 group-hover:bg-volt group-hover:text-dark-950 transition-colors">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <h3 class="font-display font-bold uppercase text-2xl text-white mb-3">Functional Fitness</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Turf sled lanes, battle ropes, kettlebells, and high-intensity conditioning circuits engineered to maximize stamina and athleticism.
+                    </p>
+                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-volt group-hover:translate-x-1 transition-transform">
+                        Explore Program <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl p-7 hover:border-volt/50 transition-all duration-300 group flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt text-2xl mb-6 group-hover:bg-volt group-hover:text-dark-950 transition-colors">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <h3 class="font-display font-bold uppercase text-2xl text-white mb-3">Personal Coaching</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        1-on-1 customized training, body composition tracking, and nutrition blueprints tailored precisely to your schedule and goals.
+                    </p>
+                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-volt group-hover:translate-x-1 transition-transform">
+                        Explore Program <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl p-7 hover:border-volt/50 transition-all duration-300 group flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt text-2xl mb-6 group-hover:bg-volt group-hover:text-dark-950 transition-colors">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="font-display font-bold uppercase text-2xl text-white mb-3">Recovery & Mobility</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Infrared saunas, cold plunge pools, guided mobility flows, and percussion therapy to help you recover faster and stay injury-free.
+                    </p>
+                    <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-volt group-hover:translate-x-1 transition-transform">
+                        Explore Program <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE CLASSES & SCHEDULE ==================== -->
+    <section id="classes" class="py-24 bg-dark-900 border-y border-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Weekly Timetable</p>
+                    <h2 class="font-display font-extrabold italic text-4xl sm:text-5xl uppercase text-white">
+                        Live Class <span class="text-volt">Schedule</span>
+                    </h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="class-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-volt text-dark-950 transition-all">All</button>
+                    <button data-filter="Strength" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-dark-800 text-gray-300 border border-dark-700 hover:border-volt/50 transition-all">Strength</button>
+                    <button data-filter="HIIT" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-dark-800 text-gray-300 border border-dark-700 hover:border-volt/50 transition-all">HIIT</button>
+                    <button data-filter="Yoga" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-dark-800 text-gray-300 border border-dark-700 hover:border-volt/50 transition-all">Yoga</button>
+                    <button data-filter="Cardio" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-dark-800 text-gray-300 border border-dark-700 hover:border-volt/50 transition-all">Cardio</button>
+                </div>
+            </div>
+
+            <!-- Schedule Grid (Populated dynamically by JS) -->
+            <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                <!-- Class cards injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXPERT TRAINERS ==================== -->
+    <section id="trainers" class="py-24 bg-dark-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Meet The Team</p>
+                <h2 class="font-display font-extrabold italic text-4xl sm:text-5xl uppercase text-white">
+                    Elite <span class="text-volt">Coaches</span>
+                </h2>
+                <p class="text-gray-400 mt-4">Certified strength specialists, former athletes, and mobility experts dedicated to your transformation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Trainer 1 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl overflow-hidden group hover:border-volt/50 transition-all">
+                    <div class="relative h-80 overflow-hidden bg-dark-800">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/171920/ccff00?text=Coach+Marcus'"
+                             alt="Coach Marcus Vance" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-dark-950/80 border border-volt/40 text-volt text-xs font-bold uppercase">Strength & Power</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold uppercase text-2xl text-white">Marcus Vance</h3>
+                        <p class="text-volt text-sm font-medium mb-3">Head Strength Coach</p>
+                        <p class="text-gray-400 text-sm">CSCS certified with 10+ years coaching powerlifting, hypertrophy, and athletic explosiveness.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl overflow-hidden group hover:border-volt/50 transition-all">
+                    <div class="relative h-80 overflow-hidden bg-dark-800">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/171920/ccff00?text=Coach+Elena'"
+                             alt="Coach Elena Rostova" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-dark-950/80 border border-volt/40 text-volt text-xs font-bold uppercase">HIIT & Conditioning</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold uppercase text-2xl text-white">Elena Rostova</h3>
+                        <p class="text-volt text-sm font-medium mb-3">Metabolic Conditioning Lead</p>
+                        <p class="text-gray-400 text-sm">Former track sprinter specializing in high-output interval training, endurance, and fat loss.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 -->
+                <div class="reveal bg-dark-900 border border-dark-700 rounded-2xl overflow-hidden group hover:border-volt/50 transition-all">
+                    <div class="relative h-80 overflow-hidden bg-dark-800">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/600x800/171920/ccff00?text=Coach+Devon'"
+                             alt="Coach Devon Brooks" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-dark-950/80 border border-volt/40 text-volt text-xs font-bold uppercase">Mobility & Yoga</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold uppercase text-2xl text-white">Devon Brooks</h3>
+                        <p class="text-volt text-sm font-medium mb-3">Mobility & Recovery Specialist</p>
+                        <p class="text-gray-400 text-sm">Combines functional range conditioning with athletic yoga to unlock joint health and peak recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MEMBERSHIP PRICING ==================== -->
+    <section id="membership" class="py-24 bg-dark-900 border-y border-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Join The Club</p>
+                <h2 class="font-display font-extrabold italic text-4xl sm:text-5xl uppercase text-white">
+                    Simple <span class="text-volt">Membership</span>
+                </h2>
+                <p class="text-gray-400 mt-4">No hidden fees. Cancel anytime. Switch to annual billing and save 20%.</p>
+
+                <!-- Monthly / Annual Toggle Switch -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <span id="label-monthly" class="text-sm font-bold text-white transition-colors">Monthly</span>
+                    <button id="billing-toggle" role="switch" aria-checked="false" class="relative inline-flex h-8 w-16 items-center rounded-full bg-dark-700 border border-dark-600 transition-colors focus:outline-none">
+                        <span id="toggle-knob" class="inline-block h-6 w-6 transform rounded-full bg-volt transition-transform translate-x-1"></span>
+                    </button>
+                    <span id="label-annual" class="text-sm font-bold text-gray-400 transition-colors">
+                        Annual <span class="ml-1.5 px-2 py-0.5 rounded-full bg-volt-dim text-volt text-xs">Save 20%</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch reveal">
+                <!-- Starter Plan -->
+                <div class="bg-dark-950 border border-dark-700 rounded-2xl p-8 flex flex-col">
+                    <h3 class="font-display font-bold uppercase text-2xl text-white">Starter</h3>
+                    <p class="text-gray-400 text-sm mt-1">Essential 24/7 gym access.</p>
+                    <div class="my-6 flex items-baseline gap-1">
+                        <span class="font-display font-extrabold text-5xl text-white price-value" data-monthly="49" data-annual="39">$49</span>
+                        <span class="text-gray-400 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300 flex-grow mb-8">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> 24/7 Gym Floor Access</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Locker Room & Showers</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Free Fitness Assessment</li>
+                        <li class="flex items-center gap-3 text-gray-500"><i class="fa-solid fa-xmark"></i> Unlimited Group Classes</li>
+                        <li class="flex items-center gap-3 text-gray-500"><i class="fa-solid fa-xmark"></i> Recovery Lounge Access</li>
+                    </ul>
+                    <a href="#contact" class="w-full py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white font-bold text-center hover:border-volt hover:text-volt transition-all">
+                        Choose Starter
+                    </a>
+                </div>
+
+                <!-- Pro Plan (Highlighted) -->
+                <div class="relative bg-dark-950 border-2 border-volt rounded-2xl p-8 flex flex-col shadow-2xl shadow-volt/10 transform lg:-translate-y-3">
+                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-volt text-dark-950 text-xs font-extrabold uppercase tracking-wider">
+                        Most Popular
+                    </span>
+                    <h3 class="font-display font-bold uppercase text-2xl text-white">Pro Athlete</h3>
+                    <p class="text-gray-400 text-sm mt-1">Unlimited classes & recovery.</p>
+                    <div class="my-6 flex items-baseline gap-1">
+                        <span class="font-display font-extrabold text-5xl text-volt price-value" data-monthly="89" data-annual="71">$89</span>
+                        <span class="text-gray-400 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300 flex-grow mb-8">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Everything in Starter</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Unlimited Group Classes</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Sauna & Cold Plunge Access</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> 2 Guest Passes / Month</li>
+                        <li class="flex items-center gap-3 text-gray-500"><i class="fa-solid fa-xmark"></i> Weekly 1-on-1 Coaching</li>
+                    </ul>
+                    <a href="#contact" class="w-full py-3.5 rounded-xl bg-volt text-dark-950 font-bold text-center hover:bg-volt-hover transition-all glow-volt">
+                        Choose Pro Athlete
+                    </a>
+                </div>
+
+                <!-- Elite Plan -->
+                <div class="bg-dark-950 border border-dark-700 rounded-2xl p-8 flex flex-col">
+                    <h3 class="font-display font-bold uppercase text-2xl text-white">Elite 1-on-1</h3>
+                    <p class="text-gray-400 text-sm mt-1">Complete personal transformation.</p>
+                    <div class="my-6 flex items-baseline gap-1">
+                        <span class="font-display font-extrabold text-5xl text-white price-value" data-monthly="159" data-annual="127">$159</span>
+                        <span class="text-gray-400 text-sm">/month</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300 flex-grow mb-8">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Everything in Pro Athlete</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> 4 Personal Training Sessions / Mo</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Custom Nutrition & Macro Plan</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Monthly InBody Scan</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-volt"></i> Priority Class Booking</li>
+                    </ul>
+                    <a href="#contact" class="w-full py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white font-bold text-center hover:border-volt hover:text-volt transition-all">
+                        Choose Elite
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BMI CALCULATOR ==================== -->
+    <section id="bmi" class="py-24 bg-dark-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-dark-900 border border-dark-700 rounded-3xl p-8 sm:p-12 reveal grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Fitness Utility</p>
+                    <h2 class="font-display font-extrabold italic text-4xl uppercase text-white mb-4">
+                        Calculate Your <span class="text-volt">BMI</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Get a quick snapshot of your Body Mass Index using your height and weight. Remember, BMI is just a starting metric—our coaches pair it with body composition scans for the full picture.
+                    </p>
+
+                    <form id="bmi-form" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="bmi-weight" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Weight (kg)</label>
+                                <input type="number" id="bmi-weight" min="20" max="300" step="0.1" placeholder="e.g. 75" required
+                                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                            </div>
+                            <div>
+                                <label for="bmi-height" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Height (cm)</label>
+                                <input type="number" id="bmi-height" min="100" max="250" step="1" placeholder="e.g. 178" required
+                                    class="w-full px-4 py-3 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-volt text-dark-950 font-bold hover:bg-volt-hover transition-all glow-volt">
+                            Calculate BMI
+                        </button>
+                    </form>
+                </div>
+
+                <!-- BMI Result Display -->
+                <div class="bg-dark-950 border border-dark-700 rounded-2xl p-8 text-center">
+                    <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Your Result</p>
+                    <div id="bmi-score" class="font-display font-extrabold text-7xl text-volt my-2">--.-</div>
+                    <div id="bmi-category" class="inline-block px-4 py-1.5 rounded-full bg-dark-800 text-gray-300 text-sm font-bold mb-4">
+                        Enter your metrics
+                    </div>
+                    <p id="bmi-advice" class="text-xs text-gray-400 leading-relaxed max-w-xs mx-auto">
+                        Submit your height and weight to see where you fall on the Body Mass Index spectrum.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT / FREE TRIAL FORM ==================== -->
+    <section id="contact" class="py-24 bg-dark-900 border-t border-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="reveal">
+                    <p class="text-volt font-bold uppercase tracking-widest text-sm mb-2">Get Started Today</p>
+                    <h2 class="font-display font-extrabold italic text-4xl sm:text-5xl uppercase text-white mb-6">
+                        Claim Your <span class="text-volt">7-Day Free Pass</span>
+                    </h2>
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Step onto the floor, try any group class, and experience the energy of VOLT Athletics with zero commitment. Fill out the form and our team will reach out to activate your pass.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Location</h4>
+                                <p class="text-gray-400 text-sm">400 Volt Boulevard, Fitness District</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Hours</h4>
+                                <p class="text-gray-400 text-sm">Open 24 Hours / 7 Days a Week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-dark-800 border border-dark-700 flex items-center justify-center text-volt shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Contact</h4>
+                                <p class="text-gray-400 text-sm">hello@voltathletics.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signup Form Card -->
+                <div class="reveal bg-dark-950 border border-dark-700 rounded-3xl p-8">
+                    <form id="trial-form" novalidate class="space-y-5">
+                        <div>
+                            <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Full Name</label>
+                            <input type="text" id="full-name" placeholder="Alex Mercer" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Email Address</label>
+                                <input type="email" id="email" placeholder="alex@example.com" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="+91 98765 43210" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="goal" class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Primary Goal</label>
+                            <select id="goal" class="w-full px-4 py-3.5 rounded-xl bg-dark-800 border border-dark-700 text-white focus:outline-none focus:border-volt transition-colors">
+                                <option value="strength">Build Strength & Muscle</option>
+                                <option value="fatloss">Fat Loss & Conditioning</option>
+                                <option value="mobility">Mobility & Recovery</option>
+                                <option value="athletic">Overall Athletic Performance</option>
+                            </select>
+                        </div>
+
+                        <!-- Inline Form Feedback Box (No native alerts) -->
+                        <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-volt text-dark-950 font-bold text-lg hover:bg-volt-hover transition-all glow-volt">
+                            Activate My Free Trial
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-dark-950 border-t border-dark-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <a href="#home" class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-md bg-volt flex items-center justify-center text-dark-950 font-black text-sm transform -skew-x-12">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <span class="font-display font-extrabold italic text-2xl tracking-wider text-white">
+                    VOLT<span class="text-volt">.</span>
+                </span>
+            </a>
+
+            <p class="text-gray-500 text-sm text-center">
+                &copy; 2026 VOLT Athletics. All rights reserved. Built to perform.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-dark-900 border border-dark-700 flex items-center justify-center text-gray-400 hover:text-volt hover:border-volt transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="YouTube" class="w-10 h-10 rounded-full bg-dark-900 border border-dark-700 flex items-center justify-center text-gray-400 hover:text-volt hover:border-volt transition-colors">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="#" aria-label="X / Twitter" class="w-10 h-10 rounded-full bg-dark-900 border border-dark-700 flex items-center justify-center text-gray-400 hover:text-volt hover:border-volt transition-colors">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            menuIcon.className = isOpen ? 'fa-solid fa-xmark text-2xl' : 'fa-solid fa-bars text-2xl';
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // 2. Scroll Reveal Animation using IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Interactive Classes & Weekly Schedule Data + Filtering
+        const classSchedule = [
+            { day: 'Monday', time: '06:30 AM', title: 'Iron Foundations', category: 'Strength', trainer: 'Marcus Vance', intensity: 'High' },
+            { day: 'Monday', time: '06:00 PM', title: 'Volt Burn HIIT', category: 'HIIT', trainer: 'Elena Rostova', intensity: 'Extreme' },
+            { day: 'Tuesday', time: '07:00 AM', title: 'Athletic Flow Yoga', category: 'Yoga', trainer: 'Devon Brooks', intensity: 'Low' },
+            { day: 'Wednesday', time: '05:30 PM', title: 'Metabolic Engine', category: 'Cardio', trainer: 'Elena Rostova', intensity: 'High' },
+            { day: 'Thursday', time: '06:30 AM', title: 'Hypertrophy Lab', category: 'Strength', trainer: 'Marcus Vance', intensity: 'High' },
+            { day: 'Friday', time: '06:00 PM', title: 'Friday Night Shred', category: 'HIIT', trainer: 'Elena Rostova', intensity: 'Extreme' },
+            { day: 'Saturday', time: '09:00 AM', title: 'Endurance Spin', category: 'Cardio', trainer: 'Marcus Vance', intensity: 'Medium' },
+            { day: 'Saturday', time: '11:00 AM', title: 'Deep Mobility Reset', category: 'Yoga', trainer: 'Devon Brooks', intensity: 'Low' },
+            { day: 'Sunday', time: '10:00 AM', title: 'Total Body Power', category: 'Strength', trainer: 'Marcus Vance', intensity: 'Medium' },
+        ];
+
+        const scheduleGrid = document.getElementById('schedule-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        function renderSchedule(filter = 'all') {
+            scheduleGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? classSchedule 
+                : classSchedule.filter(item => item.category === filter);
+
+            filtered.forEach(cls => {
+                const card = document.createElement('div');
+                card.className = 'bg-dark-950 border border-dark-700 rounded-2xl p-6 hover:border-volt/60 transition-all duration-300 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-volt-dim text-volt text-xs font-bold uppercase tracking-wider">${cls.category}</span>
+                            <span class="text-xs font-semibold text-gray-400"><i class="fa-regular fa-clock mr-1 text-volt"></i>${cls.time}</span>
+                        </div>
+                        <h3 class="font-display font-bold uppercase text-2xl text-white mb-1">${cls.title}</h3>
+                        <p class="text-sm text-gray-400 mb-4">${cls.day} • Coach ${cls.trainer}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-dark-800">
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Intensity: <strong class="text-gray-200">${cls.intensity}</strong></span>
+                        <a href="#contact" class="text-xs font-bold text-volt hover:underline">Book Spot &rarr;</a>
+                    </div>
+                `;
+                scheduleGrid.appendChild(card);
+            });
+        }
+
+        // Initial schedule render
+        renderSchedule('all');
+
+        // Filter click listeners
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-volt', 'text-dark-950');
+                    b.classList.add('bg-dark-800', 'text-gray-300', 'border', 'border-dark-700');
+                });
+                btn.classList.add('bg-volt', 'text-dark-950');
+                btn.classList.remove('bg-dark-800', 'text-gray-300', 'border', 'border-dark-700');
+                renderSchedule(btn.dataset.filter);
+            });
+        });
+
+        // 4. Membership Monthly / Annual Toggle Switch
+        const billingToggle = document.getElementById('billing-toggle');
+        const toggleKnob = document.getElementById('toggle-knob');
+        const labelMonthly = document.getElementById('label-monthly');
+        const labelAnnual = document.getElementById('label-annual');
+        const priceValues = document.querySelectorAll('.price-value');
+        let isAnnual = false;
+
+        billingToggle.addEventListener('click', () => {
+            isAnnual = !isAnnual;
+            billingToggle.setAttribute('aria-checked', isAnnual);
+            
+            if (isAnnual) {
+                toggleKnob.classList.remove('translate-x-1');
+                toggleKnob.classList.add('translate-x-9');
+                labelAnnual.classList.replace('text-gray-400', 'text-white');
+                labelMonthly.classList.replace('text-white', 'text-gray-400');
+            } else {
+                toggleKnob.classList.remove('translate-x-9');
+                toggleKnob.classList.add('translate-x-1');
+                labelMonthly.classList.replace('text-gray-400', 'text-white');
+                labelAnnual.classList.replace('text-white', 'text-gray-400');
+            }
+
+            priceValues.forEach(el => {
+                const newPrice = isAnnual ? el.dataset.annual : el.dataset.monthly;
+                el.textContent = `$${newPrice}`;
+            });
+        });
+
+        // 5. Interactive BMI Calculator
+        const bmiForm = document.getElementById('bmi-form');
+        const bmiScore = document.getElementById('bmi-score');
+        const bmiCategory = document.getElementById('bmi-category');
+        const bmiAdvice = document.getElementById('bmi-advice');
+
+        bmiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const weight = parseFloat(document.getElementById('bmi-weight').value);
+            const heightCm = parseFloat(document.getElementById('bmi-height').value);
+
+            if (!weight || !heightCm || weight <= 0 || heightCm <= 0) return;
+
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            bmiScore.textContent = bmi;
+
+            if (bmi < 18.5) {
+                bmiCategory.textContent = 'Underweight';
+                bmiCategory.className = 'inline-block px-4 py-1.5 rounded-full bg-blue-500/20 text-blue-400 text-sm font-bold mb-4';
+                bmiAdvice.textContent = 'Focus on progressive strength training and a caloric surplus with nutrient-dense foods.';
+            } else if (bmi < 25) {
+                bmiCategory.textContent = 'Normal Weight';
+                bmiCategory.className = 'inline-block px-4 py-1.5 rounded-full bg-volt-dim text-volt text-sm font-bold mb-4';
+                bmiAdvice.textContent = 'Great baseline! Combine strength, cardio, and mobility work to build lean athletic performance.';
+            } else if (bmi < 30) {
+                bmiCategory.textContent = 'Overweight';
+                bmiCategory.className = 'inline-block px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-400 text-sm font-bold mb-4';
+                bmiAdvice.textContent = 'Pair HIIT conditioning with resistance training and a balanced protein-focused diet.';
+            } else {
+                bmiCategory.textContent = 'Obese Range';
+                bmiCategory.className = 'inline-block px-4 py-1.5 rounded-full bg-red-500/20 text-red-400 text-sm font-bold mb-4';
+                bmiAdvice.textContent = 'Start with low-impact conditioning and guided coaching. Our trainers will build a safe ramp-up plan.';
+            }
+        });
+
+        // 6. Contact / Free Trial Form Validation
+        const trialForm = document.getElementById('trial-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        trialForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !phone) {
+                showFeedback('Please fill in all required fields.', 'error');
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                showFeedback('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            showFeedback(`Welcome to VOLT, ${name}! Your 7-day free pass details have been sent to ${email}.`, 'success');
+            trialForm.reset();
+        });
+
+        function showFeedback(message, type) {
+            formFeedback.textContent = message;
+            formFeedback.classList.remove('hidden', 'bg-red-500/15', 'text-red-400', 'border-red-500/30', 'bg-volt-dim', 'text-volt', 'border-volt/30');
+            if (type === 'error') {
+                formFeedback.classList.add('bg-red-500/15', 'text-red-400', 'border', 'border-red-500/30');
+            } else {
+                formFeedback.classList.add('bg-volt-dim', 'text-volt', 'border', 'border-volt/30');
+            }
+        }
+    </script>
+</body>
+</html>
